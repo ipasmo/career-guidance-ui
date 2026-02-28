@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lexend:wght@400;500;600;700;800&display=swap');
+
+/* ── CSS Custom Properties ────────────────── */
+:root {
+  --color-primary:   #2563eb;
+  --color-secondary: #16a34a;
+  --color-accent:    #f97316;
+  --sidebar-width:   260px;
+  --header-height:   64px;
+  --radius-card:     16px;
+  --transition-fast: 150ms ease;
+  --transition-med:  300ms ease;
+}
+
+/* ── Base Styles ──────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1e293b;
+  background-color: #f8fafc;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ─────────────────────── */
+::-webkit-scrollbar         { width: 6px; height: 6px; }
+::-webkit-scrollbar-track   { background: #f1f5f9; border-radius: 8px; }
+::-webkit-scrollbar-thumb   { background: #cbd5e1; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Custom Components ────────────────────── */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 focus:ring-primary-500 shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary-600 text-white hover:bg-secondary-700 focus:ring-secondary-500;
+  }
+  .btn-outline {
+    @apply btn border-2 border-primary-600 text-primary-600 hover:bg-primary-50 focus:ring-primary-500;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 focus:ring-slate-400;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  .btn-sm  { @apply btn px-3 py-1.5 text-xs rounded-lg; }
+  .btn-lg  { @apply btn px-6 py-3.5 text-base rounded-2xl; }
+  .btn-xl  { @apply btn px-8 py-4 text-lg rounded-2xl; }
+
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5 cursor-pointer;
+  }
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-md rounded-2xl border border-white/50 shadow-card;
+  }
+
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-900 placeholder-slate-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-150 text-sm;
+  }
+  .input-error  { @apply input border-red-400 focus:ring-red-500; }
+  .label        { @apply block text-sm font-medium text-slate-700 mb-1.5; }
+  .error-text   { @apply text-xs text-red-500 mt-1; }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-primary  { @apply badge bg-primary-100 text-primary-700; }
+  .badge-success  { @apply badge bg-green-100 text-green-700; }
+  .badge-warning  { @apply badge bg-amber-100 text-amber-700; }
+  .badge-danger   { @apply badge bg-red-100 text-red-700; }
+  .badge-info     { @apply badge bg-cyan-100 text-cyan-700; }
+  .badge-purple   { @apply badge bg-purple-100 text-purple-700; }
+
+  .page-header {
+    @apply text-2xl sm:text-3xl font-display font-bold text-slate-900;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-slate-900;
+  }
+  .stat-card {
+    @apply card p-6 flex flex-col gap-3;
+  }
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 font-medium text-sm
+           transition-all duration-150 hover:bg-primary-50 hover:text-primary-700 cursor-pointer select-none;
+  }
+  .sidebar-item-active {
+    @apply sidebar-item bg-primary-50 text-primary-700 font-semibold;
+  }
+  .table-head {
+    @apply text-xs font-semibold text-slate-500 uppercase tracking-wide bg-slate-50 px-4 py-3 text-left;
+  }
+  .table-cell {
+    @apply px-4 py-3 text-sm text-slate-700 border-b border-slate-100;
+  }
+  .tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600;
+  }
+}
+
+/* ── Layout Utilities ─────────────────────── */
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Roadmap Node Styles ──────────────────── */
+.roadmap-node {
+  @apply card p-4 min-w-[160px] text-center transition-all duration-200;
+}
+.roadmap-node-active {
+  @apply roadmap-node border-2 border-primary-500 bg-primary-50;
+}
+.roadmap-node-completed {
+  @apply roadmap-node border-2 border-green-500 bg-green-50;
+}
+.roadmap-node-future {
+  @apply roadmap-node border-2 border-dashed border-slate-300 bg-slate-50;
+}
+
+/* ── Progress & Chart Enhancements ───────── */
+.progress-bar {
+  @apply relative h-2.5 rounded-full bg-slate-200 overflow-hidden;
+}
+.progress-fill {
+  @apply absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-700;
+}
+
+/* ── Animate Utilities ────────────────────── */
+.animate-fade-in      { animation: fadeIn 0.5s ease both; }
+.animate-slide-up     { animation: slideUp 0.4s ease both; }
+.animate-slide-in     { animation: slideIn 0.3s ease both; }
+.animation-delay-100  { animation-delay: 0.1s; }
+.animation-delay-200  { animation-delay: 0.2s; }
+.animation-delay-300  { animation-delay: 0.3s; }
+.animation-delay-400  { animation-delay: 0.4s; }
+.animation-delay-500  { animation-delay: 0.5s; }
+
+@keyframes fadeIn  { from { opacity: 0 }          to { opacity: 1 } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-20px) } to { opacity: 1; transform: translateX(0) } }
+
+/* ── Assessment UI ────────────────────────── */
+.option-card {
+  @apply flex items-center gap-3 p-4 rounded-xl border-2 border-slate-200 cursor-pointer
+         transition-all duration-150 hover:border-primary-400 hover:bg-primary-50 select-none;
+}
+.option-card-selected {
+  @apply option-card border-primary-500 bg-primary-50 text-primary-700;
+}
+.option-card-correct {
+  @apply option-card border-green-500 bg-green-50 text-green-700;
+}
+.option-card-wrong {
+  @apply option-card border-red-400 bg-red-50 text-red-700;
+}
+
+/* ── ReactFlow overrides ──────────────────── */
+.react-flow__node { cursor: pointer; }
+.react-flow__edge-path { stroke-width: 2; }
+.react-flow__controls { bottom: 20px; right: 20px; }
+
+/* ── Responsive helpers ───────────────────── */
+@media (max-width: 640px) {
+  .page-header { font-size: 1.375rem; }
+  .stat-card   { padding: 1rem; }
+}
